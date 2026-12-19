@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1018">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Для тебя">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23c9a45c'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<title>Для тебя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+<section class="scene active" id="s-count">
+  <div class="orbs"></div>
+  <p class="sub" data-t="eyebrow"></p>
+  <h1 data-t="countTitle"></h1>
+  <div class="timer" id="timer"><div><b>--</b><i>дни</i></div><div><b>--</b><i>часы</i></div><div><b>--</b><i>минуты</i></div><div><b>--</b><i>секунды</i></div></div>
+  <p class="sub" data-t="countCaption"></p>
+  <p class="sync" id="sync"></p>
+</section>
+<section class="scene" id="s-launch">
+  <div class="orbs"></div>
+  <h1 data-t="launchTitle"></h1><p class="sub" data-t="launchSub"></p>
+  <button class="btn" data-go="letter" data-t="startBtn"></button>
+</section>
+<section class="scene" id="s-letter">
+  <div class="env" id="env"><div class="flap"></div><button class="seal" id="seal" aria-label="Открыть письмо">♥</button></div>
+  <p class="sub" id="hint" data-t="sealHint"></p>
+  <article class="paper" id="paper"><div id="letterText"></div><button class="btn" id="next" data-go="hub" data-t="nextBtn"></button></article>
+</section>
+<section class="scene scroll" id="s-story"><h2 data-t="storyTitle"></h2><div id="album"></div><button class="btn" data-go="reasons" data-t="toReasons"></button></section>
+<section class="scene scroll" id="s-reasons"><button id="secStar" class="sstar" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.8 6.5 5.5 11.2 12 12-6.5.8-11.2 5.5-12 12-.8-6.5-5.5-11.2-12-12C6.5 11.2 11.2 6.5 12 0z"/></svg></button><h2 data-t="reasonsTitle"></h2><p class="sub" id="count"></p><div id="grid"></div></section>
+<section class="scene" id="s-sky"><div class="orbs neb"></div><canvas id="skyC"></canvas><div id="skyDate"><div id="skyIn"><b id="skyDateT"></b></div><small id="skyCap"></small></div></section>
+<section class="scene" id="s-hub"><div class="orbs"></div><h1 data-t="hubTitle"></h1><p class="sub" data-t="hubSub"></p><div id="hubGrid"></div>
+<div id="player"><img id="plCover" class="cv" alt=""><div class="pi"><b id="plTitle"></b><small id="plArtist"></small><div class="eq"><s></s><s></s><s></s><s></s></div></div><div class="pc"><button id="plPrev">❮</button><button id="plPlay"></button><button id="plNext">❯</button></div><div class="bar" id="plBarW"><i id="plBar"></i></div><p id="plNote"></p></div></section>
+<section class="scene" id="s-film"><div id="fStage"></div><div class="leak"></div><div class="lb t"></div><div class="lb b"></div><div class="grain"></div><div class="flick"></div><div class="vig"></div><div id="fBar"><button class="chip" data-go="hub">‹</button><button class="chip" id="fPlay">❚❚</button><button class="chip" id="fRe">↻</button></div></section>
+<section class="scene" id="s-map"><div id="map"></div><button class="chip" id="mapAll" data-t="mapAll"></button></section>
+<section class="scene scroll" id="s-secret"><div class="orbs neb"></div><button class="chip" id="scClose" data-go="hub" data-t="toMenu"></button><p class="sub" id="scEye"></p><h2 id="scTitle"></h2><div id="scMsg"></div>
+<div class="col"><button class="upl" id="colBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.2-2h5.6L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="colBtnT"></span></button><input type="file" id="colFile" accept="image/*" hidden><img id="colPrev" hidden alt=""><p id="colRes"></p><button class="btn" id="rwBtn" data-go="reward" data-t="rewardBtn" hidden></button></div></section>
+<section class="scene" id="s-final"><div class="orbs neb"></div>
+<div class="env" id="fenv"><div class="flap"></div><div class="elabel" id="flabel"></div><button class="seal" id="fseal" aria-label="Открыть">♥</button></div>
+<p class="sub" id="fhint" data-t="sealHint"></p>
+<article class="paper" id="fpaper"><div id="fText"></div><img id="fPhoto" class="fph" alt=""><p id="fEnd" hidden></p><button class="btn" id="fBack" data-go="hub" data-t="toMenu" hidden></button></article></section>
+<section class="scene" id="s-reward"><div class="orbs neb"></div><button class="chip" id="rwClose" data-go="hub" data-t="toMenu"></button><p class="sub" id="rwEye"></p><h2 id="rwTitle"></h2><div class="vwrap" id="rwWrap"><video id="rwVideo" controls playsinline preload="metadata"></video></div><p class="sub" id="rwCap"></p></section>
+</main>
+<nav id="nav"><button data-go="hub" data-t="navHub"></button></nav>
+<div id="modal"><div class="m-card"><img id="mImg" alt=""><h3 id="mTitle"></h3><p id="mNote"></p><button class="btn" id="mClose" data-t="closeBtn"></button></div></div>
+<div id="veil"><div class="big-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.8 6.5 5.5 11.2 12 12-6.5.8-11.2 5.5-12 12-.8-6.5-5.5-11.2-12-12C6.5 11.2 11.2 6.5 12 0z"/></svg></div><p data-t="secretFound"></p></div><button class="chip" id="snd" hidden>♪</button><canvas id="bg"></canvas><div id="fx"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/luxon/3.4.4/luxon.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="data.js"></script><script src="sfx.js"></script><script src="time.js"></script><script src="script.js"></script><script src="sky.js"></script><script src="film.js"></script><script src="map.js"></script><script src="player.js"></script><script src="secret.js"></script><script src="final.js"></script>
+</body></html>
